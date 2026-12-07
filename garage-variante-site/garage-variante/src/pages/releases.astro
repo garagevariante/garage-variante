@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Signup from '../components/Signup.astro';
+import releases from '../data/releases.json';
+
+// Add cars to src/data/releases.json like this:
+// { "model": "Example X", "drivetrain": "Battery EV", "body": "SUV", "price": "From $49,990", "launch": "March 2027", "url": "https://maker.com.au/news" }
+const list = releases as any[];
+---
+<Base title="New car releases in Australia" description="Upcoming new car launches in Australia, with drivetrain, price and launch date.">
+  <div class="stack">
+    <header>
+      <p class="kicker">New releases</p>
+      <h1>On the grid <span class="mint">next</span></h1>
+      <p class="lead" style="margin-top:16px">New models confirmed for Australia, with drivetrain, price and launch timing. Each links to the maker's own announcement.</p>
+    </header>
+
+    <section class="cols">
+      <div style="flex: 999 1 560px; min-width: 0">
+        {list.length ? (
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Model</th><th>Drivetrain</th><th>Body</th><th>Price</th><th>Launch</th></tr></thead>
+              <tbody>
+                {list.map((c) => (
+                  <tr>
+                    <td><a href={c.url}><strong>{c.model}</strong></a></td>
+                    <td>{c.drivetrain}</td><td>{c.body}</td><td>{c.price}</td><td>{c.launch}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p class="empty">The first confirmed launches are being added. Check back soon, or subscribe below to get them by email.</p>
+        )}
+      </div>
+      <div class="cols-side"><AdSlot size="sidebar" /></div>
+    </section>
+
+    <Signup />
+  </div>
+</Base>

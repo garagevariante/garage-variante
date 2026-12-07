@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Signup from '../components/Signup.astro';
+import world from '../data/world.json';
+
+const rows = [...world.rows].sort((a, b) => b.bevShare - a.bevShare);
+const max = Math.max(...rows.map((r) => r.bevShare));
+---
+<Base title="World EV sales tracker" description="How Australia's battery EV share compares with the UK, Europe and the US.">
+  <div class="stack">
+    <header>
+      <p class="kicker">World tracker</p>
+      <h1>Who is switching <span class="mint">fastest?</span></h1>
+      <p class="lead" style="margin-top:16px">Battery electric share of new car sales in major markets, using the latest figures each one has published.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="world-title">
+      <div class="panel-head"><h2 id="world-title">Battery EV share of new car sales</h2></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        {rows.map((r) => (
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:12px;font-weight:600">
+              <span>{r.market} <span class="source">· {r.period}</span></span>
+              <span class={r.market === 'Australia' ? 'mint' : ''} style="font-family:var(--head);font-size:20px;font-weight:800">{r.bevShare}%</span>
+            </div>
+            <div style="height:14px;background:#1d2023;margin-top:6px">
+              <div style={`height:14px;width:${(r.bevShare / max) * 100}%;background:${r.market === 'Australia' ? '#74f0cb' : '#646b71'}`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="source" style="margin-top:16px">{world.note} Sources: {rows.map((r, i) => <>{i > 0 && ', '}<a href={r.url}>{r.source}</a></>)}.</p>
+    </section>
+
+    <AdSlot size="billboard" />
+    <Signup />
+  </div>
+</Base>

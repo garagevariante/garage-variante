@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Signup from '../../components/Signup.astro';
+
+const reports = Object.values(import.meta.glob('./*.md', { eager: true })) as any[];
+reports.sort((a, b) => +new Date(b.frontmatter.date) - +new Date(a.frontmatter.date));
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Reports" description="Monthly Australian car sales reports and analysis.">
+  <div class="stack">
+    <header>
+      <p class="kicker">Reports</p>
+      <h1>Monthly <span class="mint">reports</span></h1>
+    </header>
+    <section class="cols">
+      <div style="flex: 999 1 560px; min-width: 0" class="list">
+        {reports.map((r) => (
+          <a class="list-item" href={r.url + '/'}>
+            <span class="list-title">{r.frontmatter.title}<span class="list-meta">{r.frontmatter.kicker ?? 'Report'} · {fmt(r.frontmatter.date)}</span></span>
+          </a>
+        ))}
+      </div>
+      <div class="cols-side"><AdSlot size="sidebar" /></div>
+    </section>
+    <Signup />
+  </div>
+</Base>

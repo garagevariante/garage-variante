@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Signup from '../components/Signup.astro';
+
+const { frontmatter } = Astro.props;
+const date = new Date(frontmatter.date).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <div class="stack">
+    <div class="cols">
+      <article class="article" style="flex: 999 1 560px; min-width: 0">
+        <p class="kicker">{frontmatter.kicker ?? 'Monthly report'}</p>
+        <h1>{frontmatter.title}</h1>
+        <p class="source" style="margin-top:14px">Published {date}</p>
+        <slot />
+      </article>
+      <div class="cols-side"><AdSlot size="sidebar" /></div>
+    </div>
+    <Signup />
+  </div>
+</Base>
