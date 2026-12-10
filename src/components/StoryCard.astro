@@ -15,7 +15,7 @@ const picClass = variant === 'lead' ? 'lead' : '';
 {variant === 'lead' ? (
   <article>
     <a href={story.url} aria-hidden="true" tabindex="-1">
-      {story.image ? <img class="photo lead" src={story.image} alt={story.imageAlt ?? ""} /> : <div class="tile lead"><span>{cat?.label}</span></div>}
+      {story.image ? <img class="photo lead" src={story.image} alt={story.imageAlt ?? ""} /> : <div class="tile lead"><span class="tile-mark">GARAGE <i>VARIANTE</i></span><span class="tile-cat">{cat?.label}</span></div>}
     </a>
     {story.imageCredit && <p class="meta" style="margin:6px 0 0">Image: {story.imageCredit}</p>}
     <p class="kicker" style="margin-top:18px">{label}</p>
@@ -25,7 +25,7 @@ const picClass = variant === 'lead' ? 'lead' : '';
   </article>
 ) : variant === 'row' ? (
   <a class="row" href={story.url}>
-    {story.image ? <img class="photo" src={story.image} alt="" /> : <div class="tile"><span>{cat?.label}</span></div>}
+    {story.image ? <img class="photo" src={story.image} alt="" /> : <div class="tile"><span class="tile-mark">GARAGE <i>VARIANTE</i></span><span class="tile-cat">{cat?.label}</span></div>}
     <span>
       <span class="card-title">{story.title}</span>
       <span class="meta" style="display:block;margin-top:4px">{label} · {formatDate(story.date)}</span>
@@ -33,7 +33,7 @@ const picClass = variant === 'lead' ? 'lead' : '';
   </a>
 ) : (
   <a class="card" href={story.url}>
-    {story.image ? <img class={`photo ${picClass}`} src={story.image} alt="" /> : <div class="tile"><span>{cat?.label}</span></div>}
+    {story.image ? <img class={`photo ${picClass}`} src={story.image} alt="" /> : <div class="tile"><span class="tile-mark">GARAGE <i>VARIANTE</i></span><span class="tile-cat">{cat?.label}</span></div>}
     <span class="kicker" style="display:block;margin:12px 0 0;font-size:14px">{label}</span>
     <span class="card-title">{story.title}</span>
     <span class="card-desc">{story.description}</span>

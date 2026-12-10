@@ -59,14 +59,19 @@ main { padding: 28px 0 64px; }
 .split { display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start; }
 .split-main { flex: 999 1 560px; min-width: 0; }
 .split-side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px; }
 
-/* Story tiles (used when a story has no photo) */
-.tile { aspect-ratio: 3 / 2; background: var(--tile); display: flex; align-items: flex-end; padding: 16px; position: relative; overflow: hidden; }
-.tile::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--mint); }
-.tile span { font-family: var(--head); font-style: italic; font-weight: 800; text-transform: uppercase; color: #c8d1ce; font-size: 44px; line-height: 0.9; }
-.tile.lead { aspect-ratio: 2 / 1; }
-.tile.lead span { font-size: 96px; }
+/* Branded tiles (used when a story has no photo) */
+.tile { aspect-ratio: 3 / 2; background: #0a0b0c; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
+.tile::before, .tile::after { content: ''; position: absolute; top: -20%; bottom: -20%; background: var(--mint); transform: skewX(-24deg); }
+.tile::before { right: 16%; width: 12%; }
+.tile::after { right: 5%; width: 5%; opacity: 0.5; }
+.tile-cat { position: relative; font-family: var(--head); font-style: italic; font-weight: 800; text-transform: uppercase; color: #fff; font-size: 36px; line-height: 0.9; max-width: 72%; }
+.tile-mark { position: absolute; top: 14px; left: 16px; font-family: var(--wide); font-size: 10px; letter-spacing: 0.22em; color: #fff; }
+.tile-mark i { font-style: normal; color: var(--mint); }
+.tile.lead { aspect-ratio: 2 / 1; padding: 28px; }
+.tile.lead .tile-cat { font-size: clamp(44px, 8vw, 88px); }
+.tile.lead .tile-mark { top: 26px; left: 28px; font-size: 13px; }
 .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--tile); }
 .photo.lead { aspect-ratio: 2 / 1; }
 
@@ -78,9 +83,10 @@ main { padding: 28px 0 64px; }
 .row { display: flex; gap: 16px; align-items: flex-start; color: var(--ink); }
 .row:hover .card-title { color: var(--teal); }
 .row .tile, .row .photo { flex: 0 0 140px; width: 140px; aspect-ratio: 3 / 2; }
-.row .tile { padding: 8px; }
 .row > span { flex: 1 1 auto; min-width: 0; }
-.row .tile span { font-size: 22px; }
+.row .tile { padding: 8px; }
+.row .tile .tile-cat { font-size: 15px; max-width: 64%; }
+.row .tile .tile-mark { display: none; }
 .row .card-title { font-size: 18px; margin-top: 0; }
 
 /* Headlines feed */
@@ -123,3 +129,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footer-links a { color: var(--body-ink); }
+
+/* Top story from the feed (shown when no GV story is newer than 7 days) */
+.feed-lead { background: #0a0b0c; color: #fff; padding: 32px; border-left: 8px solid var(--mint); }
+.feed-lead a { color: #fff; }
+.feed-lead a:hover { color: var(--mint); }
+.feed-lead .kicker { color: var(--mint); }
+.feed-lead .meta { color: #c4cac7; }

@@ -6,10 +6,17 @@ import SalesPanel from '../components/SalesPanel.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Signup from '../components/Signup.astro';
 import { getStories } from '../lib/stories';
+import { getHeadlines } from '../lib/headlines';
+import { CATEGORIES } from '../lib/site';
 
 const stories = getStories();
-const lead = stories.find((s) => s.take) ?? stories[0];
-const rest = stories.filter((s) => s !== lead);
+const QUIET_DAYS = 7;
+const newestTake = stories.find((s) => s.take) ?? stories[0];
+const isFresh = newestTake && Date.now() - +new Date(newestTake.date) < QUIET_DAYS * 86400000;
+// In a quiet week, the top headline from the feed leads instead.
+const topHeadline = isFresh ? undefined : (await getHeadlines())[0];
+const lead = topHeadline ? undefined : newestTake;
+const rest = stories.filter((s) => s !== newestTake);
 const picks = (cats: string[]) => rest.filter((s) => cats.includes(s.category));
 const newPerf = picks(['new-cars', 'performance']).slice(0, 3);
 const industry = picks(['industry', 'sales-data', 'motorsport']).slice(0, 4);
@@ -17,7 +24,19 @@ const industry = picks(['industry', 'sales-data', 'motorsport']).slice(0, 4);
 <Base>
   <div class="stack">
     <section class="split">
-      <div class="split-main">{lead && <StoryCard story={lead} variant="lead" />}</div>
+      <div class="split-main">
+        {lead && <StoryCard story={lead} variant="lead" />}
+        {topHeadline && (
+          <article class="feed-lead">
+            <p class="kicker">Top story · {CATEGORIES[topHeadline.category]?.label} · via {topHeadline.source}</p>
+            <h1 class="display"><a href={topHeadline.url} rel="noopener" target="_blank">{topHeadline.title}</a></h1>
+            <p class="meta" style="margin:14px 0 0">From {topHeadline.source}. Opens the full story on their site.</p>
+          </article>
+        )}
+        {topHeadline && newestTake && (
+          <div style="margin-top:28px"><h2 class="section-title">Latest from Garage Variante</h2><StoryCard story={newestTake} variant="row" /></div>
+        )}
+      </div>
       <aside class="split-side">
         <Headlines limit={7} />
         <AdSlot size="sidebar" />
