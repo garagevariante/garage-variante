@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://garagevariante.com/sitemap-index.xml

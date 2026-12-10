@@ -1,9 +1,0 @@
-{
-  "note": "Latest published battery electric share of new car sales. Periods differ by market, so compare with care.",
-  "rows": [
-    { "market": "United Kingdom", "bevShare": 34.3, "period": "November 2026", "source": "SMMT", "url": "https://www.electrifying.com/blog/article/electric-car-sales-november-2026" },
-    { "market": "European Union", "bevShare": 29.8, "period": "October 2026", "source": "ACEA", "url": "https://www.goodcarbadcar.net/?p=100930" },
-    { "market": "Australia", "bevShare": 24.8, "period": "November 2026", "source": "FCAI", "url": "https://theevreport.com/australia-ev-sales-november-2026-vfacts" },
-    { "market": "United States", "bevShare": 6.0, "period": "January to September 2026", "source": "US EIA", "url": "https://www.eia.gov/todayinenergy/detail.php?id=68325" }
-  ]
-}
