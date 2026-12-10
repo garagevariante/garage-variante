@@ -14,9 +14,9 @@ const NEWSLETTER_ACTION = 'https://buttondown.com/api/emails/embed-subscribe/gar
       <label for="signup-email" class="skip">Email address</label>
       <input id="signup-email" type="email" name="email" placeholder="you@email.com" required />
       <input type="hidden" name="embed" value="1" />
-      <button class="btn btn-mint" type="submit">Subscribe</button>
+      <button class="btn" type="submit">Subscribe</button>
     </form>
   ) : (
-    <a class="btn btn-mint" href={`mailto:${SITE.email}?subject=Subscribe`}>Email me to join</a>
+    <a class="btn" href={`mailto:${SITE.email}?subject=Subscribe`}>Email me to join</a>
   )}
 </section>

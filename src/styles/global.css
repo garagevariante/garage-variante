@@ -1,15 +1,15 @@
 :root {
   --bg: #ffffff;
-  --soft: #f4f7f6;
+  --soft: #f6f7f6;
   --tile: #eef2f1;
-  --line: #e3e6e5;
+  --line: #dee0df;
   --line-2: #cfd5d3;
-  --ink: #111315;
+  --ink: #141414;
   --body-ink: #2b3231;
   --muted: #5f6866;
-  --mint: #74f0cb;
-  --teal: #0b6b56;
-  --teal-dark: #064d3e;
+  --mint: #84efd3;
+  --teal: #3b695b;
+  --teal-dark: #284a40;
   --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --body: 'Barlow', system-ui, sans-serif;
   --wide: 'Michroma', 'Arial', sans-serif;
@@ -62,16 +62,12 @@ main { padding: 28px 0 64px; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px; }
 
 /* Branded tiles (used when a story has no photo) */
-.tile { aspect-ratio: 3 / 2; background: #0a0b0c; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
-.tile::before, .tile::after { content: ''; position: absolute; top: -20%; bottom: -20%; background: var(--mint); transform: skewX(-24deg); }
-.tile::before { right: 16%; width: 12%; }
-.tile::after { right: 5%; width: 5%; opacity: 0.5; }
-.tile-cat { position: relative; font-family: var(--head); font-style: italic; font-weight: 800; text-transform: uppercase; color: #fff; font-size: 36px; line-height: 0.9; max-width: 72%; }
-.tile-mark { position: absolute; top: 14px; left: 16px; font-family: var(--wide); font-size: 10px; letter-spacing: 0.22em; color: #fff; }
-.tile-mark i { font-style: normal; color: var(--mint); }
+.tile { aspect-ratio: 3 / 2; background: var(--soft); border-top: 4px solid var(--mint); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+.tile-logo { width: 40px; height: 40px; border-radius: 50%; }
+.tile-cat { font-family: var(--head); font-style: italic; font-weight: 800; text-transform: uppercase; color: var(--ink); font-size: 34px; line-height: 0.9; }
 .tile.lead { aspect-ratio: 2 / 1; padding: 28px; }
+.tile.lead .tile-logo { width: 64px; height: 64px; }
 .tile.lead .tile-cat { font-size: clamp(44px, 8vw, 88px); }
-.tile.lead .tile-mark { top: 26px; left: 28px; font-size: 13px; }
 .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--tile); }
 .photo.lead { aspect-ratio: 2 / 1; }
 
@@ -84,9 +80,9 @@ main { padding: 28px 0 64px; }
 .row:hover .card-title { color: var(--teal); }
 .row .tile, .row .photo { flex: 0 0 140px; width: 140px; aspect-ratio: 3 / 2; }
 .row > span { flex: 1 1 auto; min-width: 0; }
-.row .tile { padding: 8px; }
-.row .tile .tile-cat { font-size: 15px; max-width: 64%; }
-.row .tile .tile-mark { display: none; }
+.row .tile { padding: 8px; border-top-width: 3px; }
+.row .tile .tile-cat { font-size: 17px; }
+.row .tile .tile-logo { width: 24px; height: 24px; }
 .row .card-title { font-size: 18px; margin-top: 0; }
 
 /* Headlines feed */
@@ -114,11 +110,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .article blockquote { margin: 16px 0; padding: 4px 18px; border-left: 4px solid var(--mint); }
 
 /* Newsletter */
-.signup { background: var(--ink); color: #fff; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border-left: 8px solid var(--mint); }
-.signup h2 { color: #fff; font-family: var(--head); font-style: italic; font-weight: 800; font-size: 32px; text-transform: uppercase; line-height: 1; }
-.signup p { margin: 6px 0 0; color: #d5dbd9; }
+.signup { background: #fff; color: var(--ink); padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid var(--line); border-top: 6px solid var(--mint); }
+.signup h2 { color: var(--ink); font-family: var(--head); font-style: italic; font-weight: 800; font-size: 32px; text-transform: uppercase; line-height: 1; }
+.signup p { margin: 6px 0 0; color: var(--body-ink); }
 .signup form { display: flex; flex-wrap: wrap; gap: 10px; }
-.signup input { border: 0; padding: 13px 16px; font-size: 16px; width: 250px; max-width: 100%; font-family: var(--body); }
+.signup input { border: 1px solid var(--line-2); padding: 13px 16px; font-size: 16px; width: 250px; max-width: 100%; font-family: var(--body); }
 
 /* Ads */
 .ad { margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: center; background: var(--soft); }
@@ -131,8 +127,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .footer-links a { color: var(--body-ink); }
 
 /* Top story from the feed (shown when no GV story is newer than 7 days) */
-.feed-lead { background: #0a0b0c; color: #fff; padding: 32px; border-left: 8px solid var(--mint); }
-.feed-lead a { color: #fff; }
-.feed-lead a:hover { color: var(--mint); }
-.feed-lead .kicker { color: var(--mint); }
-.feed-lead .meta { color: #c4cac7; }
+.feed-lead { background: #fff; color: var(--ink); padding: 28px 0 24px; border-top: 6px solid var(--mint); border-bottom: 1px solid var(--line); }
+.feed-lead a { color: var(--ink); }
+.feed-lead a:hover { color: var(--teal); }

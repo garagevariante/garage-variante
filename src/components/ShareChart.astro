@@ -36,8 +36,8 @@ const summary = months.map((d) => `${label(d.month)} ${d.bevShare.toFixed(1)}%`)
       const cx = left + step * i + step / 2;
       return (
         <g>
-          <rect x={cx - barW / 2} y={y(d.bevShare)} width={barW} height={y(0) - y(d.bevShare)} fill={last ? '#0b6b56' : '#111315'} />
-          <text x={cx} y={y(d.bevShare) - 8} text-anchor="middle" fill={last ? '#0b6b56' : '#111315'} font-size="15" font-weight={last ? 800 : 600} font-family="'Barlow Condensed', sans-serif">{d.bevShare.toFixed(1)}%</text>
+          <rect x={cx - barW / 2} y={y(d.bevShare)} width={barW} height={y(0) - y(d.bevShare)} fill={last ? '#3b695b' : '#141414'} />
+          <text x={cx} y={y(d.bevShare) - 8} text-anchor="middle" fill={last ? '#3b695b' : '#141414'} font-size="15" font-weight={last ? 800 : 600} font-family="'Barlow Condensed', sans-serif">{d.bevShare.toFixed(1)}%</text>
           <text x={cx} y={H - 12} text-anchor="middle" fill="#5f6866" font-size="14" font-weight="600" letter-spacing="1" font-family="'Barlow Condensed', sans-serif">{label(d.month).toUpperCase()}</text>
         </g>
       );
