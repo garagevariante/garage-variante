@@ -10,6 +10,7 @@ export interface Story {
   region?: string;
   take?: boolean;
   image?: string;
+  imageAlt?: string;
   imageCredit?: string;
   readMins: number;
 }

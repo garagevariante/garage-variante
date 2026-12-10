@@ -8,8 +8,9 @@ interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  image?: string;
 }
-const { title, description = SITE.description, type = 'website' } = Astro.props;
+const { title, description = SITE.description, type = 'website', image = '/gv-logo-512.png' } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: World car news, new cars, motorsport and sales data`;
 const path = Astro.url.pathname;
 const nav = [{ label: 'Latest', path: '/news/' }, ...Object.values(CATEGORIES)];
@@ -30,7 +31,8 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={new URL(path, SITE.url)} />
-    <meta property="og:image" content={new URL('/gv-logo-512.png', SITE.url)} />
+    <meta property="og:image" content={new URL(image, SITE.url)} />
+    <meta name="twitter:card" content={image === '/gv-logo-512.png' ? 'summary' : 'summary_large_image'} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

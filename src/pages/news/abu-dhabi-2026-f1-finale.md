@@ -6,6 +6,9 @@ date: 2026-12-07
 category: motorsport
 region: Formula 1
 take: true
+image: /images/mercedes-w17.jpg
+imageAlt: "The Mercedes-AMG F1 W17, the car Kimi Antonelli drove to the 2026 title"
+imageCredit: Mercedes-AMG PETRONAS F1 Team
 ---
 
 **Kimi Antonelli arrived in Abu Dhabi as the 2026 Formula 1 world champion, but the final race of the year belonged to Max Verstappen.** The Red Bull driver started fourth and took the lead from Oscar Piastri at Turn 9 on the penultimate lap.

@@ -15,7 +15,7 @@ const picClass = variant === 'lead' ? 'lead' : '';
 {variant === 'lead' ? (
   <article>
     <a href={story.url} aria-hidden="true" tabindex="-1">
-      {story.image ? <img class="photo lead" src={story.image} alt="" /> : <div class="tile lead"><span>{cat?.label}</span></div>}
+      {story.image ? <img class="photo lead" src={story.image} alt={story.imageAlt ?? ""} /> : <div class="tile lead"><span>{cat?.label}</span></div>}
     </a>
     {story.imageCredit && <p class="meta" style="margin:6px 0 0">Image: {story.imageCredit}</p>}
     <p class="kicker" style="margin-top:18px">{label}</p>

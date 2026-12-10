@@ -68,7 +68,7 @@ main { padding: 28px 0 64px; }
 .tile.lead { aspect-ratio: 2 / 1; }
 .tile.lead span { font-size: 96px; }
 .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--tile); }
-.photo.lead { aspect-ratio: 16 / 9; }
+.photo.lead { aspect-ratio: 2 / 1; }
 
 .card { display: block; color: var(--ink); }
 .card:hover { color: var(--ink); }

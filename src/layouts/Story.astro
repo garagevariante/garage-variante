@@ -13,7 +13,7 @@ const { frontmatter, url } = Astro.props;
 const cat = CATEGORIES[frontmatter.category as keyof typeof CATEGORIES];
 const more = getStories().filter((s) => s.url !== url + '/').slice(0, 3);
 ---
-<Base title={frontmatter.title} description={frontmatter.description} type="article">
+<Base title={frontmatter.title} description={frontmatter.description} type="article" image={frontmatter.image}>
   <div class="stack">
     <div class="split">
       <article class="split-main article">
@@ -22,7 +22,7 @@ const more = getStories().filter((s) => s.url !== url + '/').slice(0, 3);
         <p class="lead-text" style="margin:14px 0 0">{frontmatter.description}</p>
         <p class="meta" style="margin:10px 0 24px">By Nick · {formatDate(frontmatter.date)}</p>
         {frontmatter.image && (
-          <figure style="margin:0 0 20px"><img class="photo lead" src={frontmatter.image} alt="" />{frontmatter.imageCredit && <figcaption class="meta">Image: {frontmatter.imageCredit}</figcaption>}</figure>
+          <figure style="margin:0 0 20px"><img class="photo lead" src={frontmatter.image} alt={frontmatter.imageAlt ?? ""} />{frontmatter.imageCredit && <figcaption class="meta">Image: {frontmatter.imageCredit}</figcaption>}</figure>
         )}
         <slot />
       </article>
