@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareChart from '../../components/ShareChart.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Signup from '../../components/Signup.astro';
+import data from '../../data/au-bev-share.json';
+
+const fmt = (m: string) => new Date(m + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const rows = [...data.months].reverse();
+const latest = data.months[data.months.length - 1];
+---
+<Base title="Australia EV sales tracker" description={`Monthly battery EV share of new car sales in Australia. Latest: ${latest.bevShare}% in ${fmt(latest.month)}.`}>
+  <div class="stack">
+    <header>
+      <p class="kicker"><a href="/sales-data/">Sales data</a> · Australia</p>
+      <h1 class="display">Australia: battery EV share by month</h1>
+      <p class="lead-text" style="margin:12px 0 0">Battery electric vehicles took {latest.bevShare.toFixed(1)}% of new vehicle sales in {fmt(latest.month)}. Updated after each monthly FCAI release.</p>
+    </header>
+    <section class="panel" aria-labelledby="chart-title">
+      <h2 id="chart-title" class="box-title" style="border:0;padding:0;margin:0 0 12px">Battery EV share of new car sales</h2>
+      <ShareChart title="Battery EV share of new car sales, Australia" />
+    </section>
+    <AdSlot size="billboard" />
+    <section>
+      <h2 class="section-title">Every month</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Month</th><th class="num">Battery EV share</th><th class="num">Same month last year</th><th class="num">New vehicles (VFACTS)</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td>{fmt(r.month)}</td>
+                <td class="num"><strong>{r.bevShare.toFixed(1)}%</strong></td>
+                <td class="num">{r.lastYearShare != null ? `${r.lastYearShare.toFixed(1)}%` : '–'}</td>
+                <td class="num">{r.vfactsTotal != null ? r.vfactsTotal.toLocaleString('en-AU') : '–'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="article" style="margin-top:24px">
+        <p><strong>What is counted:</strong> {data.measure}.</p>
+        <p><strong>Why two totals:</strong> Tesla and Polestar do not report to VFACTS. The battery EV share includes them; the VFACTS total does not. A dash means the figure has not been added yet.</p>
+        <p><strong>Source:</strong> <a href={data.sourceUrl}>{data.source}</a>.</p>
+      </div>
+    </section>
+    <Signup />
+  </div>
+</Base>

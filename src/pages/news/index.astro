@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import Headlines from '../../components/Headlines.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Signup from '../../components/Signup.astro';
+import { getStories } from '../../lib/stories';
+
+const stories = getStories();
+---
+<Base title="Latest car news" description="The latest Garage Variante stories and car news headlines from around the world.">
+  <div class="stack">
+    <header>
+      <p class="kicker">Latest</p>
+      <h1 class="display">Latest news</h1>
+    </header>
+    <section class="split">
+      <div class="split-main">
+        <h2 class="section-title">Garage Variante stories</h2>
+        <div style="display:flex;flex-direction:column;gap:18px">{stories.map((s) => <StoryCard story={s} variant="row" />)}</div>
+      </div>
+      <aside class="split-side">
+        <Headlines limit={15} />
+        <AdSlot size="sidebar" />
+      </aside>
+    </section>
+    <Signup />
+  </div>
+</Base>

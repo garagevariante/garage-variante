@@ -1,0 +1,24 @@
+---
+// Battery EV share by region, from src/data/world.json.
+import world from '../data/world.json';
+import { SPONSOR } from '../config';
+
+const rows = [...world.rows].sort((a, b) => b.bevShare - a.bevShare);
+const max = Math.max(...rows.map((r) => r.bevShare));
+---
+<section class="panel" aria-labelledby="sales-title">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+    <h2 id="sales-title" class="box-title" style="border:0;padding:0;margin:0">Sales data: EV share by region</h2>
+    {SPONSOR && <span class="meta">Presented by <a href={SPONSOR.url} rel="sponsored">{SPONSOR.name}</a></span>}
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    {rows.map((r) => (
+      <div>
+        <div class="bar-label"><span>{r.market} <span class="meta" style="font-weight:400">{r.period}</span></span><span class="bar-value">{r.bevShare.toFixed(1)}%</span></div>
+        <div class="bar"><div style={`width:${(r.bevShare / max) * 100}%`}></div></div>
+      </div>
+    ))}
+  </div>
+  <p class="meta" style="margin:14px 0 0">Battery electric share of new car sales. Sources: {rows.map((r, i) => <>{i > 0 && ', '}<a href={r.url}>{r.source}</a></>)}.</p>
+  <a href="/sales-data/" style="display:inline-block;margin-top:10px;font-weight:700">All regions and months →</a>
+</section>

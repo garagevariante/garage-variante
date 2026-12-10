@@ -1,0 +1,42 @@
+---
+// Layout for every story in src/pages/news/. Set `layout: ../../layouts/Story.astro`
+// in the story's frontmatter.
+import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Signup from '../components/Signup.astro';
+import Headlines from '../components/Headlines.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { getStories } from '../lib/stories';
+import { CATEGORIES, formatDate } from '../lib/site';
+
+const { frontmatter, url } = Astro.props;
+const cat = CATEGORIES[frontmatter.category as keyof typeof CATEGORIES];
+const more = getStories().filter((s) => s.url !== url + '/').slice(0, 3);
+---
+<Base title={frontmatter.title} description={frontmatter.description} type="article">
+  <div class="stack">
+    <div class="split">
+      <article class="split-main article">
+        <p class="kicker"><a href={cat?.path}>{cat?.label}</a>{frontmatter.region && <> · {frontmatter.region}</>}{frontmatter.take && <> · GV take</>}</p>
+        <h1 class="display">{frontmatter.title}</h1>
+        <p class="lead-text" style="margin:14px 0 0">{frontmatter.description}</p>
+        <p class="meta" style="margin:10px 0 24px">By Nick · {formatDate(frontmatter.date)}</p>
+        {frontmatter.image && (
+          <figure style="margin:0 0 20px"><img class="photo lead" src={frontmatter.image} alt="" />{frontmatter.imageCredit && <figcaption class="meta">Image: {frontmatter.imageCredit}</figcaption>}</figure>
+        )}
+        <slot />
+      </article>
+      <aside class="split-side">
+        <AdSlot size="sidebar" />
+        <Headlines category={frontmatter.category} limit={6} title={`More ${cat?.label ?? 'news'}`} />
+      </aside>
+    </div>
+    {more.length > 0 && (
+      <section>
+        <h2 class="section-title">More from Garage Variante</h2>
+        <div class="grid-3">{more.map((s) => <StoryCard story={s} />)}</div>
+      </section>
+    )}
+    <Signup />
+  </div>
+</Base>

@@ -1,0 +1,29 @@
+---
+// Latest headlines from other publishers, fetched from RSS at build time.
+import { getHeadlines } from '../lib/headlines';
+import { CATEGORIES, type CategoryKey } from '../lib/site';
+
+interface Props {
+  category?: CategoryKey;
+  limit?: number;
+  title?: string;
+}
+const { category, limit = 8, title = 'Latest headlines' } = Astro.props;
+const all = await getHeadlines();
+const list = (category ? all.filter((h) => h.category === category) : all).slice(0, limit);
+const short = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+---
+{list.length > 0 && (
+  <section aria-label={title || 'Headlines'}>
+    {title && <h2 class="box-title">{title}</h2>}
+    <div class="feed">
+      {list.map((h) => (
+        <a href={h.url} rel="noopener" target="_blank">
+          <span class="feed-title">{h.title}</span>
+          <span class="meta">{h.source} · {CATEGORIES[h.category]?.label} · {short(h.date)}</span>
+        </a>
+      ))}
+    </div>
+    <p class="meta" style="margin:8px 0 0">Headlines link to the original publisher.</p>
+  </section>
+)}

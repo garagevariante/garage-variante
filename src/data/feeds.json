@@ -1,0 +1,8 @@
+[
+  { "name": "Autocar", "url": "https://www.autocar.co.uk/rss", "category": "new-cars" },
+  { "name": "Motor1", "url": "https://www.motor1.com/rss/news/all/", "category": "new-cars" },
+  { "name": "Carscoops", "url": "https://www.carscoops.com/feed/", "category": "performance" },
+  { "name": "Electrek", "url": "https://electrek.co/feed/", "category": "industry" },
+  { "name": "CarNewsChina", "url": "https://carnewschina.com/feed/", "category": "industry" },
+  { "name": "Motorsport.com", "url": "https://www.motorsport.com/rss/all/news/", "category": "motorsport" }
+]

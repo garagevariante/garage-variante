@@ -1,0 +1,39 @@
+---
+// One page per news section: /new-cars/, /industry/, /motorsport/, /performance/.
+import Base from '../layouts/Base.astro';
+import StoryCard from '../components/StoryCard.astro';
+import Headlines from '../components/Headlines.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Signup from '../components/Signup.astro';
+import { getStories } from '../lib/stories';
+import { CATEGORIES, type CategoryKey } from '../lib/site';
+
+export function getStaticPaths() {
+  return (['new-cars', 'industry', 'motorsport', 'performance'] as CategoryKey[]).map((section) => ({ params: { section } }));
+}
+const key = Astro.params.section as CategoryKey;
+const cat = CATEGORIES[key];
+const stories = getStories().filter((s) => s.category === key);
+---
+<Base title={`${cat.label} news`} description={cat.blurb}>
+  <div class="stack">
+    <header>
+      <p class="kicker">Section</p>
+      <h1 class="display">{cat.label}</h1>
+      <p class="lead-text" style="margin:12px 0 0">{cat.blurb}</p>
+    </header>
+    <section class="split">
+      <div class="split-main">
+        {stories.length > 0 && (
+          <>
+            <h2 class="section-title">Garage Variante stories</h2>
+            <div class="grid-3" style="margin-bottom:36px">{stories.map((s) => <StoryCard story={s} />)}</div>
+          </>
+        )}
+        <Headlines category={key} limit={20} title={`Latest ${cat.label.toLowerCase()} headlines`} />
+      </div>
+      <aside class="split-side"><AdSlot size="sidebar" /></aside>
+    </section>
+    <Signup />
+  </div>
+</Base>

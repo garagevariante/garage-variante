@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="About" description="Garage Variante is an independent car news site covering new cars, motorsport, performance, industry and sales data worldwide.">
+  <article class="article">
+    <p class="kicker">About</p>
+    <h1 class="display">Car news, told straight</h1>
+    <p style="margin-top:20px">Garage Variante covers the car world: new cars and reveals, motorsport, performance cars, the business of the industry, and the sales data that shows what people are really buying around the world.</p>
+    <h2>How it works</h2>
+    <p><strong>GV stories</strong> are written by Garage Variante, with a clear take and every source linked.</p>
+    <p><strong>Headlines</strong> from other car news publishers are collected automatically. Only the headline is shown, and every one links to the original story on the publisher's site.</p>
+    <h2>Who runs it</h2>
+    <p>Garage Variante is run by Nick, a car enthusiast, and grew out of the <a href={SITE.instagram}>@garagevariante</a> Instagram account. It is independent and not affiliated with any car maker, dealer, team or industry body.</p>
+    <h2>Corrections</h2>
+    <p>Spotted an error? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and it will be fixed.</p>
+  </article>
+</Base>

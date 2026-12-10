@@ -1,0 +1,41 @@
+---
+// One story, shown as a big lead, a card with a picture, or a compact row.
+import type { Story } from '../lib/stories';
+import { CATEGORIES, formatDate } from '../lib/site';
+
+interface Props {
+  story: Story;
+  variant?: 'lead' | 'card' | 'row';
+}
+const { story, variant = 'card' } = Astro.props;
+const cat = CATEGORIES[story.category];
+const label = [story.region, cat?.label].filter(Boolean).join(' · ') + (story.take ? ' · GV take' : '');
+const picClass = variant === 'lead' ? 'lead' : '';
+---
+{variant === 'lead' ? (
+  <article>
+    <a href={story.url} aria-hidden="true" tabindex="-1">
+      {story.image ? <img class="photo lead" src={story.image} alt="" /> : <div class="tile lead"><span>{cat?.label}</span></div>}
+    </a>
+    {story.imageCredit && <p class="meta" style="margin:6px 0 0">Image: {story.imageCredit}</p>}
+    <p class="kicker" style="margin-top:18px">{label}</p>
+    <h1 class="display"><a href={story.url} style="color:inherit">{story.title}</a></h1>
+    <p class="lead-text" style="margin:14px 0 0">{story.description}</p>
+    <p class="meta" style="margin:10px 0 0">By Nick · {formatDate(story.date)} · {story.readMins} min read</p>
+  </article>
+) : variant === 'row' ? (
+  <a class="row" href={story.url}>
+    {story.image ? <img class="photo" src={story.image} alt="" /> : <div class="tile"><span>{cat?.label}</span></div>}
+    <span>
+      <span class="card-title">{story.title}</span>
+      <span class="meta" style="display:block;margin-top:4px">{label} · {formatDate(story.date)}</span>
+    </span>
+  </a>
+) : (
+  <a class="card" href={story.url}>
+    {story.image ? <img class={`photo ${picClass}`} src={story.image} alt="" /> : <div class="tile"><span>{cat?.label}</span></div>}
+    <span class="kicker" style="display:block;margin:12px 0 0;font-size:14px">{label}</span>
+    <span class="card-title">{story.title}</span>
+    <span class="card-desc">{story.description}</span>
+  </a>
+)}

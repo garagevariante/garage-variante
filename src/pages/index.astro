@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import StoryCard from '../components/StoryCard.astro';
+import Headlines from '../components/Headlines.astro';
+import SalesPanel from '../components/SalesPanel.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Signup from '../components/Signup.astro';
+import { getStories } from '../lib/stories';
+
+const stories = getStories();
+const lead = stories.find((s) => s.take) ?? stories[0];
+const rest = stories.filter((s) => s !== lead);
+const picks = (cats: string[]) => rest.filter((s) => cats.includes(s.category));
+const newPerf = picks(['new-cars', 'performance']).slice(0, 3);
+const industry = picks(['industry', 'sales-data', 'motorsport']).slice(0, 4);
+---
+<Base>
+  <div class="stack">
+    <section class="split">
+      <div class="split-main">{lead && <StoryCard story={lead} variant="lead" />}</div>
+      <aside class="split-side">
+        <Headlines limit={7} />
+        <AdSlot size="sidebar" />
+      </aside>
+    </section>
+
+    <section>
+      <h2 class="section-title">New cars and performance <a href="/new-cars/">More →</a></h2>
+      {newPerf.length ? (
+        <div class="grid-3">{newPerf.map((s) => <StoryCard story={s} />)}</div>
+      ) : (
+        <Headlines category="new-cars" limit={6} title="" />
+      )}
+    </section>
+
+    <AdSlot size="billboard" />
+
+    <section class="split">
+      <div style="flex:1 1 480px;min-width:0">
+        <h2 class="section-title">More stories <a href="/news/">All news →</a></h2>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          {industry.map((s) => <StoryCard story={s} variant="row" />)}
+        </div>
+      </div>
+      <div style="flex:1 1 420px;min-width:0"><SalesPanel /></div>
+    </section>
+
+    <section class="split">
+      <div style="flex:1 1 360px;min-width:0"><Headlines category="motorsport" limit={5} title="Motorsport" /></div>
+      <div style="flex:1 1 360px;min-width:0"><Headlines category="performance" limit={5} title="Performance" /></div>
+      <div style="flex:1 1 360px;min-width:0"><Headlines category="industry" limit={5} title="Industry" /></div>
+    </section>
+
+    <Signup />
+  </div>
+</Base>

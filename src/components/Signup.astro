@@ -1,0 +1,21 @@
+---
+// Newsletter signup. Paste your Buttondown or Beehiiv embed URL below once
+// that account exists. Until then the button opens an email to you.
+import { SITE } from '../config';
+const NEWSLETTER_ACTION = ''; // e.g. 'https://buttondown.com/api/emails/embed-subscribe/garagevariante'
+---
+<section class="signup" id="newsletter" aria-labelledby="signup-title">
+  <div>
+    <h2 id="signup-title">The week in cars, in 5 minutes</h2>
+    <p>New cars, motorsport and the numbers that matter. Every Friday.</p>
+  </div>
+  {NEWSLETTER_ACTION ? (
+    <form action={NEWSLETTER_ACTION} method="post" target="_blank">
+      <label for="signup-email" class="skip">Email address</label>
+      <input id="signup-email" type="email" name="email" placeholder="you@email.com" required />
+      <button class="btn btn-mint" type="submit">Subscribe</button>
+    </form>
+  ) : (
+    <a class="btn btn-mint" href={`mailto:${SITE.email}?subject=Subscribe`}>Email me to join</a>
+  )}
+</section>

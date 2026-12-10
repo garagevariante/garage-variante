@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE } from '../config';
+import { CATEGORIES } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+}
+const { title, description = SITE.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: World car news, new cars, motorsport and sales data`;
+const path = Astro.url.pathname;
+const nav = [{ label: 'Latest', path: '/news/' }, ...Object.values(CATEGORIES)];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, SITE.url)} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={new URL(path, SITE.url)} />
+    <meta property="og:image" content={new URL('/gv-logo-512.png', SITE.url)} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="stripe"></div>
+    <header class="site-header">
+      <div class="wrap masthead">
+        <a class="brand" href="/">
+          <img src="/gv-logo-192.png" alt="" width="48" height="48" />
+          <span class="brand-text">GARAGE<br /><span>VARIANTE</span></span>
+        </a>
+        <a class="btn" href="#newsletter">Subscribe</a>
+      </div>
+      <nav class="wrap sections" aria-label="Sections">
+        {nav.map((n) => (
+          <a href={n.path} aria-current={path.startsWith(n.path) ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
+    </header>
+    <div class="wrap" style="padding-top:20px"><AdSlot size="leaderboard" /></div>
+    <main id="content" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div style="max-width:520px">
+          <div style="font-family:var(--wide);letter-spacing:0.2em;color:var(--ink);font-size:13px">GARAGE <span style="color:var(--teal)">VARIANTE</span></div>
+          <p style="margin:8px 0 0">World car news, told straight. Independent and not affiliated with any car maker. Headlines from other publishers link to the original story.</p>
+        </div>
+        <div class="footer-links">
+          {Object.values(CATEGORIES).map((c) => <a href={c.path}>{c.label}</a>)}
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy</a>
+          <a href={SITE.instagram}>Instagram</a>
+        </div>
+      </div>
+      <div class="wrap" style="margin-top:20px">© {year} Garage Variante</div>
+    </footer>
+  </body>
+</html>

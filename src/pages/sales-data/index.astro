@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import SalesPanel from '../../components/SalesPanel.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Signup from '../../components/Signup.astro';
+import { getStories } from '../../lib/stories';
+import world from '../../data/world.json';
+
+const stories = getStories().filter((s) => s.category === 'sales-data');
+const regions = [
+  { name: 'Australia', path: '/sales-data/australia/', note: 'Monthly battery EV share since January 2026' },
+];
+---
+<Base title="Car sales data by region" description="What the world is actually buying: battery EV share of new car sales by region, with sources.">
+  <div class="stack">
+    <header>
+      <p class="kicker">Sales data</p>
+      <h1 class="display">What the world is buying</h1>
+      <p class="lead-text" style="margin:12px 0 0">Battery electric share of new car sales in major markets, from each market's official industry figures. {world.note}</p>
+    </header>
+    <div class="split">
+      <div class="split-main"><SalesPanel /></div>
+      <aside class="split-side">
+        <section>
+          <h2 class="box-title">Regional trackers</h2>
+          <div class="feed">
+            {regions.map((r) => <a href={r.path}><span class="feed-title">{r.name}</span><span class="meta">{r.note}</span></a>)}
+          </div>
+          <p class="meta" style="margin:8px 0 0">More regions are being added.</p>
+        </section>
+        <AdSlot size="sidebar" />
+      </aside>
+    </div>
+    {stories.length > 0 && (
+      <section>
+        <h2 class="section-title">Sales stories</h2>
+        <div class="grid-3">{stories.map((s) => <StoryCard story={s} />)}</div>
+      </section>
+    )}
+    <Signup />
+  </div>
+</Base>
