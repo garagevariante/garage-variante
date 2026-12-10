@@ -11,7 +11,7 @@ interface Props {
   image?: string;
 }
 const { title, description = SITE.description, type = 'website', image = '/gv-logo-512.png' } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: World car news, new cars, motorsport and sales data`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
 const path = Astro.url.pathname;
 const nav = [{ label: 'Latest', path: '/news/' }, ...Object.values(CATEGORIES)];
 const year = new Date().getFullYear();
@@ -63,7 +63,8 @@ const year = new Date().getFullYear();
       <div class="wrap footer-grid">
         <div style="max-width:520px">
           <div style="font-family:var(--wide);letter-spacing:0.2em;color:var(--ink);font-size:13px">GARAGE <span style="color:var(--teal)">VARIANTE</span></div>
-          <p style="margin:8px 0 0">World car news, told straight. Independent and not affiliated with any car maker. Headlines from other publishers link to the original story.</p>
+          <p style="margin:8px 0 0;font-family:var(--head);font-weight:700;font-size:18px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink)">{SITE.tagline}</p>
+          <p style="margin:6px 0 0">Independent car news, not affiliated with any car maker. Headlines from other publishers link to the original story.</p>
         </div>
         <div class="footer-links">
           {Object.values(CATEGORIES).map((c) => <a href={c.path}>{c.label}</a>)}

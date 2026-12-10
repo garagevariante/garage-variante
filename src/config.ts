@@ -2,9 +2,10 @@
 
 export const SITE = {
   name: 'Garage Variante',
+  tagline: 'Cars. Performance. Perspective.',
   url: 'https://garagevariante.com',
   description:
-    'World car news: new cars, motorsport, performance, industry and the sales data behind it, told straight.',
+    'Cars. Performance. Perspective. Independent car news: new cars, industry, motorsport, performance and sales data from around the world.',
   email: 'hello@garagevariante.com',
   instagram: 'https://www.instagram.com/garagevariante/',
 };
