@@ -9,19 +9,42 @@ import Headlines from '../components/Headlines.astro';
 import StoryCard from '../components/StoryCard.astro';
 import { getStories } from '../lib/stories';
 import { CATEGORIES, formatDate } from '../lib/site';
+import { SITE } from '../config';
 
 const { frontmatter, url } = Astro.props;
 const cat = CATEGORIES[frontmatter.category as keyof typeof CATEGORIES];
-const more = getStories().filter((s) => s.url !== url + '/').slice(0, 3);
+// Related stories: same section first, then the latest from elsewhere.
+const others = getStories().filter((s) => s.url !== url + '/');
+const more = [...others.filter((s) => s.category === frontmatter.category), ...others.filter((s) => s.category !== frontmatter.category)].slice(0, 3);
+const pageUrl = new URL(url + '/', SITE.url).href;
+const published = new Date(frontmatter.date).toISOString();
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  image: frontmatter.image ? [new URL(frontmatter.image, SITE.url).href] : [new URL('/gv-logo-512.png', SITE.url).href],
+  datePublished: published,
+  dateModified: frontmatter.updated ? new Date(frontmatter.updated).toISOString() : published,
+  author: [{ '@type': 'Person', name: 'Nick', url: new URL('/about/', SITE.url).href }],
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: new URL('/gv-logo-512.png', SITE.url).href } },
+  mainEntityOfPage: pageUrl,
+  articleSection: cat?.label,
+};
 ---
 <Base title={frontmatter.title} description={frontmatter.description} type="article" image={frontmatter.image}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={published} />
+    {cat && <meta property="article:section" content={cat.label} />}
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
   <div class="stack">
     <div class="split">
       <article class="split-main article">
         <p class="kicker"><a href={cat?.path}>{cat?.label}</a>{frontmatter.region && <> · {frontmatter.region}</>}{frontmatter.take && <> · GV take</>}</p>
         <h1 class="display">{frontmatter.title}</h1>
         <p class="lead-text" style="margin:14px 0 0">{frontmatter.description}</p>
-        <p class="meta" style="margin:10px 0 24px">By Nick · {formatDate(frontmatter.date)}</p>
+        <p class="meta" style="margin:10px 0 24px">By <a href="/about/">Nick</a> · <time datetime={published}>{formatDate(frontmatter.date)}</time></p>
         {frontmatter.image && (
           <figure style="margin:0 0 20px"><img class="photo lead" src={frontmatter.image} alt={frontmatter.imageAlt ?? ""} />{frontmatter.imageCredit && <figcaption class="meta">Image: {frontmatter.imageCredit}</figcaption>}</figure>
         )}
@@ -34,7 +57,7 @@ const more = getStories().filter((s) => s.url !== url + '/').slice(0, 3);
     </div>
     {more.length > 0 && (
       <section>
-        <h2 class="section-title">More from Garage Variante</h2>
+        <h2 class="section-title">Related stories</h2>
         <div class="grid-3">{more.map((s) => <StoryCard story={s} />)}</div>
       </section>
     )}

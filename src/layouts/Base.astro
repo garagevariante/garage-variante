@@ -34,6 +34,16 @@ const year = new Date().getFullYear();
     <meta property="og:image" content={new URL(image, SITE.url)} />
     <meta name="twitter:card" content={image === '/gv-logo-512.png' ? 'summary' : 'summary_large_image'} />
     <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: latest stories`} href="/rss.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+      description: SITE.description,
+      publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: new URL('/gv-logo-512.png', SITE.url).href, sameAs: [SITE.instagram, 'https://www.facebook.com/GarageVariante'] },
+    })} />
+    <slot name="head" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet" />
