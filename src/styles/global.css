@@ -130,3 +130,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .feed-lead { background: #fff; color: var(--ink); padding: 28px 0 24px; border-top: 6px solid var(--mint); border-bottom: 1px solid var(--line); }
 .feed-lead a { color: var(--ink); }
 .feed-lead a:hover { color: var(--teal); }
+.aff { margin: 32px auto; text-align: center; max-width: 725px; }
+.aff img { display: block; width: 100%; height: auto; margin: 0 auto; }
+.aff-note { margin: 6px 0 0; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }

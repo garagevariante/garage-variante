@@ -4,6 +4,7 @@ import StoryCard from '../components/StoryCard.astro';
 import Headlines from '../components/Headlines.astro';
 import SalesPanel from '../components/SalesPanel.astro';
 import AdSlot from '../components/AdSlot.astro';
+import AffiliateBanner from '../components/AffiliateBanner.astro';
 import Signup from '../components/Signup.astro';
 import { getStories } from '../lib/stories';
 import { getHeadlines } from '../lib/headlines';
@@ -53,6 +54,7 @@ const industry = picks(['industry', 'sales-data', 'motorsport']).slice(0, 4);
     </section>
 
     <AdSlot size="billboard" />
+    <AffiliateBanner />
 
     <section class="split">
       <div style="flex:1 1 480px;min-width:0">

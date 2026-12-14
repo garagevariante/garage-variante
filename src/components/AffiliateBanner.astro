@@ -1,0 +1,12 @@
+---
+// Affiliate banner. Edit or switch off in src/config.ts (AFFILIATE_BANNER).
+import { AFFILIATE_BANNER as b } from '../config';
+---
+{b && (
+  <aside class="aff" aria-label="Affiliate link">
+    <a href={b.href} target="_blank" rel="sponsored noopener">
+      <img src={b.img} width={b.width} height={b.height} alt={b.alt} loading="lazy" />
+    </a>
+    <p class="aff-note">Affiliate link · GV may earn a small commission if you buy</p>
+  </aside>
+)}

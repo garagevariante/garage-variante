@@ -4,6 +4,7 @@
 import Base from './Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Signup from '../components/Signup.astro';
+import AffiliateBanner from '../components/AffiliateBanner.astro';
 import Headlines from '../components/Headlines.astro';
 import StoryCard from '../components/StoryCard.astro';
 import { getStories } from '../lib/stories';
@@ -37,6 +38,7 @@ const more = getStories().filter((s) => s.url !== url + '/').slice(0, 3);
         <div class="grid-3">{more.map((s) => <StoryCard story={s} />)}</div>
       </section>
     )}
+    <AffiliateBanner />
     <Signup />
   </div>
 </Base>
